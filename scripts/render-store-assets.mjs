@@ -161,7 +161,7 @@ const ASSETS = [
   <div class="stats">
     <div class="stat"><b>0</b><strong>网页脚本</strong><p>不申请任何第三方网站权限</p></div>
     <div class="stat"><b>0</b><strong>个人数据上传</strong><p>无埋点、无登录、无追踪</p></div>
-    <div class="stat"><b>10 分钟</b><strong>本地缓存</strong><p>打开即看，手动刷新 30 秒防抖</p></div>
+    <div class="stat"><b>1 小时</b><strong>本地缓存</strong><p>与主站更新节奏一致，可手动刷新</p></div>
     <div class="stat"><b>MIT</b><strong>代码开源</strong><p>Chrome / Edge / Firefox / Arc / Brave</p></div>
     <div class="perm"><span>全部权限</span><code>storage · https://shuita.xyz/*</code></div>
   </div>

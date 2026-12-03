@@ -40,7 +40,7 @@
 隐私与透明承诺
 
 • 零个人数据收集：不在任何网页运行脚本，不读取聊天记录、表单输入、账号凭据或浏览历史。
-• 仅本地存储：价格缓存（10 分钟有效期）与常用规格偏好仅保存在你的浏览器本地。
+• 仅本地存储：价格缓存（1 小时有效期）与常用规格偏好仅保存在你的浏览器本地。
 • 开源可审计：所有逻辑均打包在本地，不加载任何远程代码。
 
 完整 AI 订阅卡网商城比价与价格走势：https://shuita.xyz
@@ -74,7 +74,7 @@
 ## 2. 权限合理性说明（Permission Justifications）
 
 ### `storage`
-> Used exclusively to store local price cache (10-minute TTL) and user-selected preferred SKUs in `chrome.storage.local`. No personal data is stored or synced.
+> Used exclusively to store local price cache (1-hour TTL) and user-selected preferred SKUs in `chrome.storage.local`. No personal data is stored or synced.
 
 ### `host_permissions` (`https://shuita.xyz/*`)
 > Used solely by the background service worker to fetch public JSON price feeds (`/api/mcp/index.json` and `/api/mcp/sku/<sku>.json`) from shuita.xyz.
@@ -117,7 +117,7 @@
 
 2. **本地存储（`chrome.storage.local`）**
    本扩展仅在您的浏览器本地保存以下非个人数据：
-   - 公开价格行情缓存（10 分钟有效期）；
+   - 公开价格行情缓存（1 小时有效期）；
    - 您主动选择的常用套餐规格（SKU）。
    上述数据仅保存在您的本地设备中，不会上传至任何服务器。
 
@@ -145,7 +145,7 @@ The "水獭 AI 比价" (Shuita AI Price Comparison) browser extension ("the Exte
 
 2. **Local Storage**
    The Extension uses `chrome.storage.local` solely on your device to store:
-   - Cached public pricing JSON data (10-minute TTL);
+   - Cached public pricing JSON data (1-hour TTL);
    - Your selected preferred SKU plans.
    This data never leaves your browser.
 

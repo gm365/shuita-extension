@@ -1,6 +1,6 @@
 import { SITE_ORIGIN } from "./catalog.js";
 
-export const CACHE_TTL_MS = 10 * 60 * 1000;
+export const CACHE_TTL_MS = 60 * 60 * 1000; // 主站数据约每小时构建一次，缓存更短只会重复拉同一份
 export const FORCE_COOLDOWN_MS = 30 * 1000;
 
 const INDEX_STORAGE_KEY = "cache:mcp:index";
