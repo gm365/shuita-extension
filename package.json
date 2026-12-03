@@ -1,6 +1,6 @@
 {
   "name": "shuita-extension",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "license": "MIT",
   "type": "module",
   "description": "Browser extension for shuita.xyz AI subscription price comparison.",

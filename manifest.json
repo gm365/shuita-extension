@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "水獭 AI 比价 - AI 订阅卡网商城实时比价",
-  "version": "0.2.1",
-  "description": "聚合全网 AI 订阅卡网与商城报价，实时查看 ChatGPT、Claude、Gemini、Grok 含手续费最低到手价与有货低价店铺。",
+  "version": "0.3.0",
+  "description": "聚合全网 AI 订阅卡网与商城报价，实时查看 ChatGPT、Gemini、Claude、Muse 等含手续费最低到手价与有货低价店铺。",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -27,42 +27,5 @@
   "background": {
     "service_worker": "src/background.js",
     "type": "module"
-  },
-  "content_scripts": [
-    {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://openai.com/*",
-        "https://claude.ai/*",
-        "https://www.anthropic.com/*",
-        "https://anthropic.com/*",
-        "https://gemini.google.com/*",
-        "https://one.google.com/*",
-        "https://grok.com/*",
-        "https://x.ai/*"
-      ],
-      "js": [
-        "src/content.js"
-      ],
-      "run_at": "document_idle"
-    }
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "icons/icon-48.png"
-      ],
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://openai.com/*",
-        "https://claude.ai/*",
-        "https://www.anthropic.com/*",
-        "https://anthropic.com/*",
-        "https://gemini.google.com/*",
-        "https://one.google.com/*",
-        "https://grok.com/*",
-        "https://x.ai/*"
-      ]
-    }
-  ]
+  }
 }

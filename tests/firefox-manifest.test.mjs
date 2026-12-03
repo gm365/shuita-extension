@@ -23,3 +23,11 @@ test("buildFirefoxManifest converts MV3 service_worker to Firefox scripts and ke
   assert.deepEqual(ff.browser_specific_settings?.gecko, FIREFOX_GECKO_SETTINGS);
   assert.equal(ff.version, raw.version);
 });
+
+test("manifest stays minimal: no content scripts on third-party sites, only storage + shuita.xyz", () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  assert.equal("content_scripts" in raw, false);
+  assert.equal("web_accessible_resources" in raw, false);
+  assert.deepEqual(raw.permissions, ["storage"]);
+  assert.deepEqual(raw.host_permissions, ["https://shuita.xyz/*"]);
+});

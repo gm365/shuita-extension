@@ -16,18 +16,24 @@ test("matchProvider classifies core models consistently with shuita.xyz", () => 
   assert.equal(matchProvider("claude", "claude_pro"), true);
   assert.equal(matchProvider("gemini", "gemini_pro"), true);
   assert.equal(matchProvider("gemini", "antigravity"), true);
-  assert.equal(matchProvider("grok", "grok_super"), true);
-  assert.equal(matchProvider("grok", "cursor_pro"), true);
+  assert.equal(matchProvider("grok", "grok_super"), false);
+  assert.equal(matchProvider("muse", "muse_account"), true);
+  assert.equal(matchProvider("muse", "gpt_plus_topup"), false);
   assert.equal(matchProvider("gpt", "claude_pro"), false);
 });
 
-test("buildProviderCards picks highest-priority SKU per provider and respects pinnedSkus", () => {
+test("buildProviderCards follows main-site nav and homepage traffic order, respects pinnedSkus", () => {
   const products = [
     { sku: "gpt_plus_shared", name: "ChatGPT Plus 共享", min_price: 25, merchants: 10 },
+    { sku: "gpt_plus_month", name: "Plus 月卡", min_price: 99, merchants: 30 },
+    { sku: "gpt_pro_5x", name: "Pro 5X", min_price: 520, merchants: 8 },
     { sku: "gpt_plus_topup", name: "ChatGPT Plus 代充", min_price: 118, merchants: 18 },
     { sku: "claude_5x", name: "Claude Max 5x", min_price: 680, merchants: 5 },
     { sku: "claude_pro", name: "Claude Pro", min_price: 135, merchants: 12 },
+    { sku: "gemini_ultra", name: "Gemini Ultra", min_price: 300, merchants: 3 },
+    { sku: "antigravity", name: "反重力", min_price: 30, merchants: 6 },
     { sku: "gemini_pro", name: "Gemini Pro", min_price: 38, merchants: 9 },
+    { sku: "muse_account", name: "Muse AI 成品号", min_price: 12, merchants: 7 },
     { sku: "grok_super", name: "SuperGrok", min_price: 180, merchants: 7 },
     { sku: "grok_plus", name: "Grok Plus", min_price: 88, merchants: 4 },
   ];
@@ -37,15 +43,26 @@ test("buildProviderCards picks highest-priority SKU per provider and respects pi
     defaultCards.map((c) => [c.provider.id, c.selected?.sku]),
     [
       ["gpt", "gpt_plus_topup"],
-      ["claude", "claude_pro"],
       ["gemini", "gemini_pro"],
-      ["grok", "grok_plus"],
+      ["muse", "muse_account"],
+      ["claude", "claude_pro"],
     ],
   );
+  assert.deepEqual(
+    defaultCards[0].options.map((o) => o.sku),
+    ["gpt_plus_topup", "gpt_pro_5x", "gpt_plus_month", "gpt_plus_shared"],
+  );
+  assert.deepEqual(
+    defaultCards[1].options.map((o) => o.sku),
+    ["gemini_pro", "antigravity", "gemini_ultra"],
+  );
 
-  const pinnedCards = buildProviderCards(products, { claude: "claude_5x", grok: "grok_super" });
+  const pinnedCards = buildProviderCards(products, { claude: "claude_5x" });
   assert.equal(pinnedCards.find((c) => c.provider.id === "claude")?.selected?.sku, "claude_5x");
-  assert.equal(pinnedCards.find((c) => c.provider.id === "grok")?.selected?.sku, "grok_super");
+
+  const geminiOnly = buildProviderCards(products, { gemini: "antigravity" }, ["gemini"]);
+  assert.equal(geminiOnly.length, 1);
+  assert.equal(geminiOnly[0].selected?.sku, "antigravity");
 });
 
 test("rankOffers prioritizes in-stock offers and respects RMB vs USDT mode", () => {

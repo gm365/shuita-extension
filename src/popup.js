@@ -1,5 +1,6 @@
 import {
   PROVIDER_LOGO_PATHS,
+  PROVIDER_LOGO_VIEWBOX,
   buildProviderCards,
   formatFeeTag,
   formatMoney,
@@ -10,12 +11,10 @@ import {
 } from "./lib/catalog.js";
 
 const PREF_PINNED_KEY = "prefs:pinnedSkus";
-const PREF_PILL_KEY = "prefs:pillEnabled";
 
 const state = {
   indexData: null,
   pinnedSkus: {},
-  pillEnabled: true,
   expandedProvider: null,
   skuDetails: new Map(), // sku -> { loading, data, error }
 };
@@ -24,7 +23,6 @@ const state = {
 const cardNodes = new Map();
 
 const cardsEl = document.getElementById("cards");
-const pillToggleEl = document.getElementById("pillToggle");
 const refreshBtnEl = document.getElementById("refreshBtn");
 const statusBannerEl = document.getElementById("statusBanner");
 const updatedTextEl = document.getElementById("updatedText");
@@ -59,10 +57,11 @@ function showBanner(text, isError = false) {
 
 function createProviderSvg(providerId) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("width", "19");
-  svg.setAttribute("height", "19");
+  svg.setAttribute("viewBox", PROVIDER_LOGO_VIEWBOX[providerId] || "0 0 24 24");
+  svg.setAttribute("width", "16");
+  svg.setAttribute("height", "16");
   svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("fill-rule", "evenodd");
   svg.setAttribute("aria-hidden", "true");
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   path.setAttribute("d", PROVIDER_LOGO_PATHS[providerId] || "");
@@ -70,14 +69,14 @@ function createProviderSvg(providerId) {
   return svg;
 }
 
-function createChevronSvg(size = 15, className = "chevron") {
+function createChevronSvg(size = 14, className = "chevron") {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("width", String(size));
   svg.setAttribute("height", String(size));
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
-  svg.setAttribute("stroke-width", "2.2");
+  svg.setAttribute("stroke-width", "2");
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");
   svg.setAttribute("class", className);
@@ -116,6 +115,7 @@ function buildCardShell(provider) {
 
   const badge = document.createElement("span");
   badge.className = "provider-badge";
+  badge.dataset.p = provider.id;
   badge.appendChild(createProviderSvg(provider.id));
 
   const info = document.createElement("div");
@@ -181,7 +181,7 @@ function buildCardShell(provider) {
   specSelect.className = "spec-select";
   specSelect.setAttribute("aria-label", `选择 ${provider.label} 规格`);
 
-  selectWrap.append(specSelect, createChevronSvg(13, "select-arrow"));
+  selectWrap.append(specSelect, createChevronSvg(12, "select-arrow"));
   specRow.append(specLabel, selectWrap);
 
   const offersWrap = document.createElement("div");
@@ -472,32 +472,9 @@ async function loadIndex(force = false) {
   }
 }
 
-function updatePillToggleUi() {
-  pillToggleEl.setAttribute("aria-checked", String(state.pillEnabled));
-  pillToggleEl.title = state.pillEnabled
-    ? "官网升级页比价浮窗：已开启（点击关闭）"
-    : "官网升级页比价浮窗：已关闭（点击开启）";
-}
-
 async function init() {
-  const stored = await chrome.storage.local.get([PREF_PINNED_KEY, PREF_PILL_KEY]);
+  const stored = await chrome.storage.local.get(PREF_PINNED_KEY);
   state.pinnedSkus = stored[PREF_PINNED_KEY] || {};
-  state.pillEnabled = stored[PREF_PILL_KEY] !== false;
-  updatePillToggleUi();
-
-  pillToggleEl.addEventListener("click", async () => {
-    state.pillEnabled = !state.pillEnabled;
-    updatePillToggleUi();
-    await chrome.storage.local.set({ [PREF_PILL_KEY]: state.pillEnabled });
-    if (state.pillEnabled) {
-      await chrome.storage.local.remove([
-        "dismissed:gpt",
-        "dismissed:claude",
-        "dismissed:gemini",
-        "dismissed:grok",
-      ]);
-    }
-  });
 
   refreshBtnEl.addEventListener("click", () => loadIndex(true));
 
