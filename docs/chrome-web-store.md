@@ -49,11 +49,13 @@
 
 ### 视觉资产上传清单（`docs/store-assets/`）
 
+全部由 `npm run assets` 用本机 Google Chrome 无头渲染（`scripts/render-store-assets.mjs`），弹窗加载真实 `popup.html` 配示例数据；界面或文案改动后重跑即可。
+
 | 栏位 | 文件 | 尺寸 | 说明 |
 | :--- | :--- | :--- | :--- |
 | 截图 1（首图） | `screenshot-1-popup.jpg` | 1280×800 | GPT / Gemini / Muse / Claude 实时低价速览（弹出面板总览） |
 | 截图 2 | `screenshot-2-expanded.jpg` | 1280×800 | 展开直看前 3 家有货低价卡网店铺 + 规格切换 |
-| 截图 3 | `screenshot-4-privacy.jpg` | 1280×800 | 150+ 卡网商城同步 · 零追踪 · 开源透明 |
+| 截图 3 | `screenshot-3-privacy.jpg` | 1280×800 | 不碰网页 · 零追踪 · 最小权限 · 开源 |
 | 小宣传图块 | `promo-small-440x280.jpg` | 440×280 | 商店推荐与分类卡片展示 |
 | 跑马灯宣传图 | `marquee-promo-1400x560.jpg` | 1400×560 | 商店首页精选横幅（申请 Featured 徽章必备） |
 
