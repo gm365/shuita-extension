@@ -92,6 +92,8 @@ test("formatting helpers handle money, fees, relative time, and URLs", () => {
   assert.equal(formatMoney(118.5), "118.5");
   assert.equal(formatFeeTag({ fee: 2.5 }), "含费 ¥2.5");
   assert.equal(formatFeeTag({ usdt_only: true }), "仅收 USDT");
+  assert.equal(formatFeeTag({ pay_mode: "usdt", rmb_price: 102 }), "USDT 付 · RMB ¥102");
+  assert.equal(formatFeeTag({ pay_mode: "usdt" }), "USDT 付");
   assert.equal(formatFeeTag({ usingUsdt: true }), "USDT 价");
   assert.equal(formatStockLabel({ stock_status: "in_stock", stock_count: 28 }), "库存 28");
   assert.equal(formatStockLabel({ stock_status: "in_stock", stock_count: 15000 }), "库存 9999+");

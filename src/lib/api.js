@@ -3,8 +3,8 @@ import { SITE_ORIGIN } from "./catalog.js";
 export const CACHE_TTL_MS = 60 * 60 * 1000; // 主站数据约每小时构建一次，缓存更短只会重复拉同一份
 export const FORCE_COOLDOWN_MS = 30 * 1000;
 
-const INDEX_STORAGE_KEY = "cache:mcp:index";
-const SKU_STORAGE_PREFIX = "cache:mcp:sku:";
+const INDEX_STORAGE_KEY = "cache:ext:index";
+const SKU_STORAGE_PREFIX = "cache:ext:sku:";
 
 const inflight = new Map();
 
@@ -78,7 +78,7 @@ async function getCachedOrFetch({ storageKey, url, force = false }) {
 export function fetchIndex({ force = false } = {}) {
   return getCachedOrFetch({
     storageKey: INDEX_STORAGE_KEY,
-    url: `${SITE_ORIGIN}/api/mcp/index.json`,
+    url: `${SITE_ORIGIN}/api/ext/index.json`,
     force,
   });
 }
@@ -89,7 +89,7 @@ export function fetchSkuDetail(sku, { force = false } = {}) {
   }
   return getCachedOrFetch({
     storageKey: `${SKU_STORAGE_PREFIX}${sku}`,
-    url: `${SITE_ORIGIN}/api/mcp/sku/${encodeURIComponent(sku)}.json`,
+    url: `${SITE_ORIGIN}/api/ext/sku/${encodeURIComponent(sku)}.json`,
     force,
   });
 }

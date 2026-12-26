@@ -227,6 +227,9 @@ export function formatFeeTag(offer) {
   if (!offer) return "";
   if (offer.usingUsdt) return "USDT 价";
   if (offer.usdt_only) return "仅收 USDT";
+  if (offer.pay_mode === "usdt") {
+    return offer.rmb_price != null ? `USDT 付 · RMB ¥${formatMoney(offer.rmb_price)}` : "USDT 付";
+  }
   const fee = Number(offer.fee);
   if (Number.isFinite(fee) && fee > 0) return `含费 ¥${formatMoney(fee)}`;
   if (offer.usdt_price != null) return `USDT ¥${formatMoney(offer.usdt_price)}`;

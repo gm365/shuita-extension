@@ -77,11 +77,11 @@
 > Used exclusively to store local price cache (1-hour TTL) and user-selected preferred SKUs in `chrome.storage.local`. No personal data is stored or synced.
 
 ### `host_permissions` (`https://shuita.xyz/*`)
-> Used solely by the background service worker to fetch public JSON price feeds (`/api/mcp/index.json` and `/api/mcp/sku/<sku>.json`) from shuita.xyz.
+> Used solely by the background service worker to fetch public JSON price summaries (`/api/ext/index.json` and `/api/ext/sku/<sku>.json`) from shuita.xyz.
 
 ### Remote Code（是否使用远程代码）
 - 选择：**No, I am not using Remote code**
-- 说明：扩展仅从 `https://shuita.xyz/api/mcp/*.json` 拉取纯 JSON 价格数据，所有执行逻辑均打包在本地扩展包内。
+- 说明：扩展仅从 `https://shuita.xyz/api/ext/*.json` 拉取纯 JSON 价格摘要数据，所有执行逻辑均打包在本地扩展包内。
 
 ---
 
@@ -150,7 +150,7 @@ The "水獭 AI 比价" (Shuita AI Price Comparison) browser extension ("the Exte
    This data never leaves your browser.
 
 3. **Network Requests**
-   The background service worker only sends read-only `GET` requests to `https://shuita.xyz` to retrieve public pricing feeds (`/api/mcp/index.json` and `/api/mcp/sku/*.json`). No user identifiers or visited URLs are transmitted.
+   The background service worker only sends read-only `GET` requests to `https://shuita.xyz` to retrieve public pricing summaries (`/api/ext/index.json` and `/api/ext/sku/*.json`). No user identifiers or visited URLs are transmitted.
 
 4. **No Content Scripts**
    The Extension does not inject or run any script on web pages. Prices are shown only inside the Extension's own toolbar popup.
